@@ -1,10 +1,11 @@
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
-public class TrainConsistManagementApp{
+public class TrainConsistManagementApp {
 
-    // Inner Bogie class
+    // Bogie model
     static class Bogie {
         String name;
         int capacity;
@@ -15,35 +16,44 @@ public class TrainConsistManagementApp{
         }
     }
 
+    // Reusable grouping method
+    public static Map<String, List<Bogie>> groupBogiesByType(List<Bogie> bogies) {
+        return bogies.stream()
+                .collect(Collectors.groupingBy(b -> b.name));
+    }
+
     public static void main(String[] args) {
 
         System.out.println("========================================");
-        System.out.println("=== UC7 - Sort Bogies by Capacity (Comparator) ===");
+        System.out.println("=== UC9 - Group Bogies by Type ===");
         System.out.println("========================================\n");
 
         // Create list of bogies
         List<Bogie> bogies = new ArrayList<>();
-
         bogies.add(new Bogie("Sleeper", 72));
         bogies.add(new Bogie("AC Chair", 56));
         bogies.add(new Bogie("First Class", 24));
-        bogies.add(new Bogie("General", 90));
+        bogies.add(new Bogie("Sleeper", 70));
+        bogies.add(new Bogie("AC Chair", 60));
 
-        // Before Sorting
-        System.out.println("Before Sorting:");
+        // Display input bogies
+        System.out.println("All Bogies:");
         for (Bogie b : bogies) {
             System.out.println(b.name + " -> " + b.capacity);
         }
 
-        // Sort using Comparator (by capacity)
-        bogies.sort(Comparator.comparingInt(b -> b.capacity));
+        // Group bogies by type
+        Map<String, List<Bogie>> groupedBogies = groupBogiesByType(bogies);
 
-        // After Sorting
-        System.out.println("\nAfter Sorting by Capacity:");
-        for (Bogie b : bogies) {
-            System.out.println(b.name + " -> " + b.capacity);
+        // Display grouped structure
+        System.out.println("\nGrouped Bogies:");
+        for (Map.Entry<String, List<Bogie>> entry : groupedBogies.entrySet()) {
+            System.out.println("\nBogie Type: " + entry.getKey());
+            for (Bogie b : entry.getValue()) {
+                System.out.println("Capacity -> " + b.capacity);
+            }
         }
 
-        System.out.println("\nUC7 sorting completed...");
+        System.out.println("\nUC9 grouping completed...");
     }
 }
